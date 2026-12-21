@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Human health Condition Prediction System</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: #fff;
+            width: 100%;
+            max-width: 650px;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+            color: #1e3c72;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            width: 85%;
+            max-width: 400px;
+        }
+
+        .input-group label {
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .input-group input,
+        .input-group select {
+            padding: 12px 15px;
+            border: 2px solid #d9d9d9;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: 0.3s;
+            width: 100%;
+            background-color: #fff;
+            color: #333;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #2a5298;
+            box-shadow: 0 0 8px rgba(42, 82, 152, 0.3);
+        }
+
+        .full-width {
+            width: 85%;
+            max-width: 400px;
+        }
+
+        .predict-btn {
+            width: 100%;
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 17px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .predict-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .footer {
+            margin-top: 25px;
+            text-align: center;
+            color: #888;
+            font-size: 13px;
+        }
+
+        @media(max-width: 650px) {
+            .container {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 26px;
+            }
+
+            .input-group,
+            .full-width {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>🩺 Human health Condition Prediction System</h1>
+            <p>Enter the patient's laboratory values to predict Chronic Kidney Disease.</p>
+        </div>
+
+        <form action="/predict" method="POST">
+
+            <div class="input-group">
+                <label>Blood Pressure (Systolic)</label>
+                <input type="number" step="any"
+                    name="Systolic_BP_mmHg"
+                    placeholder="e.g. 120" required>
+            </div>
+
+            <div class="input-group">
+                <label>Blood Pressure (Diastolic)</label>
+                <input type="number" step="any"
+                    name="Diastolic_BP_mmHg"
+                    placeholder="e.g. 80" required>
+            </div>
+
+            <div class="input-group">
+                <label>Heart Beat</label>
+                <input type="number" step="any"
+                    name="Heart_Rate_bpm"
+                    placeholder="e.g. 72" required>
+            </div>
+
+            <!-- BP Category Dropdown -->
+            <div class="input-group">
+                <label type="number">BP Category</label>
+
+
+                <select name="BP_Category" required>
+        <option value="">Select BP Category</option>
+        <option value="3">Low BP</option>
+        <option value="4">Normal BP</option>
+        <option value="0">Elevated BP</option>
+        <option value="1">High BP Stage 1</option>
+        <option value="2">High BP Stage 2</option>
+    </select>
+            </div>
+
+            <div class="full-width">
+                <button class="predict-btn" type="submit">
+                    Predict Patient Health Condition
+                </button>
+            </div>
+
+        </form>
+
+        <div class="footer">
+            AI Powered Chronic Kidney Disease Prediction System
+        </div>
+
+    </div>
+
+</body>
+</html>
